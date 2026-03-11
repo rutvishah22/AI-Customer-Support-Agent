@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AI Customer Support Voice Agent — Real-time multimodal AI system with speech recognition, RAG, and streaming responses." />
+  <title>NovaTech AI — Voice Support Agent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <!-- ── Animated background particles ───────────────────────────── -->
+  <div class="bg-glow bg-glow--1"></div>
+  <div class="bg-glow bg-glow--2"></div>
+  <div class="bg-glow bg-glow--3"></div>
+
+  <!-- ── Header ──────────────────────────────────────────────────── -->
+  <header id="header">
+    <div class="logo">
+      <span class="logo-icon">✦</span>
+      <span class="logo-text">NovaTech<span class="logo-accent">AI</span></span>
+    </div>
+    <span class="header-badge">Voice Support Agent</span>
+  </header>
+
+  <!-- ── Main layout ─────────────────────────────────────────────── -->
+  <main id="app">
+
+    <!-- LEFT: Conversation panel ─────────────────────────────────── -->
+    <section class="panel panel--conversation" id="conversationPanel">
+      <h2 class="panel-title">Conversation</h2>
+
+      <!-- Transcript area -->
+      <div class="transcript-area" id="transcriptArea">
+        <div class="empty-state" id="emptyState">
+          <div class="empty-icon">🎙️</div>
+          <p>Click <strong>Start Call</strong> to begin speaking<br/>with our AI support agent.</p>
+        </div>
+      </div>
+
+      <!-- Live interim transcript -->
+      <div class="interim-bar" id="interimBar">
+        <span class="interim-dot"></span>
+        <span class="interim-text" id="interimText">Listening…</span>
+      </div>
+
+      <!-- Call controls -->
+      <div class="call-controls">
+        <button class="btn-call btn-call--start" id="btnStart" aria-label="Start Call">
+          <span class="btn-call-icon">📞</span>
+          <span>Start Call</span>
+        </button>
+        <button class="btn-call btn-call--end hidden" id="btnEnd" aria-label="End Call">
+          <span class="btn-call-icon">✕</span>
+          <span>End Call</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- RIGHT: System transparency panel ─────────────────────────── -->
+    <aside class="panel panel--system" id="systemPanel">
+
+      <!-- Status indicator -->
+      <div class="status-block" id="statusBlock">
+        <div class="status-dot status-dot--idle" id="statusDot"></div>
+        <span class="status-label" id="statusLabel">Idle</span>
+      </div>
+
+      <!-- Intent -->
+      <div class="info-card" id="intentCard">
+        <h3 class="info-card-title">Detected Intent</h3>
+        <p class="info-card-value" id="intentValue">—</p>
+      </div>
+
+      <!-- Confidence -->
+      <div class="info-card" id="confidenceCard">
+        <h3 class="info-card-title">Retrieval Confidence</h3>
+        <div class="confidence-bar-wrap">
+          <div class="confidence-bar" id="confidenceBar" style="width:0%"></div>
+        </div>
+        <p class="info-card-value info-card-value--small" id="confidenceValue">0.00</p>
+      </div>
+
+      <!-- Citations -->
+      <div class="info-card info-card--grow" id="citationsCard">
+        <h3 class="info-card-title">Retrieved Documents</h3>
+        <ul class="citation-list" id="citationList">
+          <li class="citation-empty">No documents retrieved yet.</li>
+        </ul>
+      </div>
+
+      <!-- Latency -->
+      <div class="info-card" id="latencyCard">
+        <h3 class="info-card-title">Latency Breakdown</h3>
+        <div class="latency-grid" id="latencyGrid">
+          <span class="latency-label">Waiting…</span>
+        </div>
+      </div>
+
+      <!-- Tool call -->
+      <div class="info-card hidden" id="toolCard">
+        <h3 class="info-card-title">Tool Call Result</h3>
+        <pre class="tool-result" id="toolResult"></pre>
+      </div>
+
+      <!-- Escalation banner -->
+      <div class="escalation-banner hidden" id="escalationBanner">
+        ⚠️ Escalating to human support…
+      </div>
+    </aside>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
